@@ -1,0 +1,129 @@
+@import url("https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&display=swap");
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: #7db7fc;
+  font-family: "M PLUS Rounded 1c", sans-serif;
+  color: #fffde8;
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(2rem, 7vw, 4.5rem);
+  font-weight: 800;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.controls button {
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 20px;
+  background: #fffde8;
+  color: #1d4f91;
+  font: 700 0.9rem "M PLUS Rounded 1c", sans-serif;
+  cursor: pointer;
+}
+
+#hint {
+  margin: 8px 0;
+  min-height: 1.5em;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin: 12px 0 20px;
+}
+
+.buttons button {
+  min-width: 130px;
+  padding: 10px 18px;
+  border: 2px solid #f3eeb0;
+  border-radius: 8px;
+  background: transparent;
+  color: #fffde8;
+  font: 700 1rem "M PLUS Rounded 1c", sans-serif;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.buttons button:hover {
+  transform: translateY(-2px);
+}
+
+.buttons button.active {
+  background: #ffd93d;
+  border-color: #ffd93d;
+  color: #222;
+}
+
+.map {
+  display: block;
+  width: 100%;
+  max-width: 860px;
+  max-height: 60vh;
+  margin: 0 auto;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none; /* lets a finger drag the map on phones */
+  user-select: none;
+}
+
+.place {
+  cursor: pointer;
+  transition: transform 0.3s, filter 0.3s;
+}
+
+.place:hover {
+  filter: brightness(1.05);
+}
+
+.place.active {
+  transform: translateY(-8px);
+  filter: drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 10px #ffb800);
+}
+
+.labels text {
+  fill: #111;
+  stroke: #fff;
+  stroke-width: 4px;
+  paint-order: stroke;
+  font-size: 21px;
+  font-weight: 800;
+  text-anchor: middle;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.labels text.active {
+  opacity: 1;
+}
+
+.info {
+  max-width: 600px;
+  margin: 16px auto 0;
+  padding: 16px;
+  border-radius: 12px;
+  background: #fffde8;
+  color: #333;
+}
