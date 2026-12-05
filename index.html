@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="./style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pen</title>
+  </head>
+  <body>
+
+    <main>
+  <h1>Interactive Map</h1>
+
+  <nav class="buttons">
+    <button type="button" data-place="plaza">Town Plaza</button>
+    <button type="button" data-place="factory">Factory</button>
+    <button type="button" data-place="houses">Houses</button>
+    <button type="button" data-place="park">Park</button>
+    <button type="button" data-place="lake">Lake</button>
+  </nav>
+
+  <div class="controls">
+    <button type="button" id="zoomIn">Zoom in +</button>
+    <button type="button" id="zoomOut">Zoom out −</button>
+    <button type="button" id="reset">Reset</button>
+  </div>
+  <p id="hint">Drag the map to move around. Scroll to zoom.</p>
+
+  <svg class="map" viewBox="-5 -10 985 645" role="img" aria-label="Town map">
+    <defs>
+      <g id="tree">
+        <rect x="-8" y="18" width="16" height="29" rx="6" fill="#8a7154"/>
+        <circle r="30" style="fill:var(--dark,#327233)"/>
+        <path d="M-25-16C-14-35 14-35 25-16C23-2 13-1 8-10C3-1-8 1-13-7C-18 1-26-4-25-16Z" style="fill:var(--light,#99ff99)"/>
+      </g>
+      <g id="house" stroke="#4a3f2a" stroke-width="1">
+        <polygon points="0,16 11,0 29,4 19,20" style="fill:var(--roof)"/>
+        <polygon points="19,20 29,4 40,18" fill="#808080"/>
+        <polygon points="0,16 19,20 19,36 0,31" fill="#ffffe3"/>
+        <polygon points="19,20 40,18 40,33 19,36" fill="#b2a287"/>
+        <rect x="5" y="23" width="6" height="9" fill="#b2a287"/>
+      </g>
+      <g id="hall" stroke="#4a3f2a" stroke-width="1">
+        <polygon points="385,323 408,290 479,315 461,353" style="fill:var(--roof)"/>
+        <polygon points="461,353 479,315 506,343" fill="#ffffe3"/>
+        <polygon points="385,323 461,353 462,385 385,354" fill="#ffffe3"/>
+        <polygon points="461,353 506,343 507,374 462,385" fill="#ffffe3"/>
+        <rect x="484" y="363" width="10" height="16" fill="#b2a287"/>
+      </g>
+    </defs>
+
+    <!-- Island -->
+    <path id="island" transform="translate(0 27)" fill="#8a7154" d="M20 187H84V125Q84 104 105 104H200Q221 104 221 125V135Q221 155 242 155H551V60Q551 37 574 37H750Q773 37 773 60V70Q773 93 796 93H944Q964 93 964 113V250Q964 272 942 272H804Q782 272 782 295V497Q782 520 759 520H692Q668 520 668 545V572Q668 595 645 595H495Q472 595 472 572V545Q472 520 448 520H136Q113 520 113 497V405Q113 382 90 382H26Q3 382 3 359V207Q3 187 20 187Z"/>
+    <path fill="#c2ffc2" stroke="#fff" stroke-width="1.5" d="M20 187H84V125Q84 104 105 104H200Q221 104 221 125V135Q221 155 242 155H551V60Q551 37 574 37H750Q773 37 773 60V70Q773 93 796 93H944Q964 93 964 113V250Q964 272 942 272H804Q782 272 782 295V497Q782 520 759 520H692Q668 520 668 545V572Q668 595 645 595H495Q472 595 472 572V545Q472 520 448 520H136Q113 520 113 497V405Q113 382 90 382H26Q3 382 3 359V207Q3 187 20 187Z"/>
+
+    <!-- Road -->
+    <path fill="#fff9ea" stroke="#7c7c7c" stroke-width="7" stroke-linejoin="round" d="M269 182Q269 178 275 178H573V108H775V258H653V501H524V284H298V415H148V387H266Z"/>
+    <rect x="298" y="210" width="224" height="50" rx="4" fill="#c2ffc2" stroke="#7c7c7c" stroke-width="7"/>
+
+    <!-- Farm field -->
+    <rect x="493" y="521" width="155" height="64" rx="10" fill="#deb98f"/>
+    <path fill="none" stroke="#8a7154" stroke-width="1.2" d="M508 535q8-5 16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0M508 547q8-5 16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0M508 559q8-5 16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0M508 571q8-5 16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0"/>
+
+    <!-- LAKE -->
+    <g class="place" data-place="lake">
+      <path fill="#c2dbf8" stroke="#7c7c7c" stroke-width="7" stroke-linejoin="round" d="M597 132H744V232H634V477H541V209H597Z"/>
+    </g>
+
+    <!-- Trees -->
+    <g>
+      <use href="#tree" transform="translate(126 102) scale(.66)"/>
+      <use href="#tree" transform="translate(174 102) scale(.66)"/>
+      <use href="#tree" transform="translate(31 196) scale(.82)"/>
+      <use href="#tree" transform="translate(31 255) scale(.79)" style="--dark:#d3ee8a;--light:#c9d886"/>
+      <use href="#tree" transform="translate(30 316) scale(.82)"/>
+
+      <use href="#tree" transform="translate(267 146) scale(.52)"/>
+      <use href="#tree" transform="translate(305 146) scale(.52)"/>
+      <use href="#tree" transform="translate(342 146) scale(.52)"/>
+      <use href="#tree" transform="translate(383 146) scale(.52)"/>
+      <use href="#tree" transform="translate(421 146) scale(.52)"/>
+      <use href="#tree" transform="translate(458 146) scale(.52)"/>
+      <use href="#tree" transform="translate(496 146) scale(.52)"/>
+      <use href="#tree" transform="translate(537 146) scale(.52)"/>
+
+      <use href="#tree" transform="translate(577 33) scale(.72)"/>
+      <use href="#tree" transform="translate(628 33) scale(.72)"/>
+      <use href="#tree" transform="translate(679 33) scale(.72)"/>
+      <use href="#tree" transform="translate(734 33) scale(.72)"/>
+      <use href="#tree" transform="translate(601 64) scale(.65)"/>
+      <use href="#tree" transform="translate(648 64) scale(.65)"/>
+      <use href="#tree" transform="translate(695 64) scale(.65)"/>
+      <use href="#tree" transform="translate(746 64) scale(.65)"/>
+
+      <use href="#tree" transform="translate(810 91) scale(.54)"/>
+      <use href="#tree" transform="translate(848 91) scale(.54)"/>
+      <use href="#tree" transform="translate(885 91) scale(.54)"/>
+      <use href="#tree" transform="translate(926 91) scale(.54)"/>
+
+      <use href="#tree" transform="translate(154 462) scale(1.05)"/>
+      <use href="#tree" transform="translate(225 462) scale(1.05)" style="--dark:#d3ee8a;--light:#c9d886"/>
+      <use href="#tree" transform="translate(296 462) scale(1.05)"/>
+      <use href="#tree" transform="translate(373 462) scale(1.05)"/>
+      <use href="#tree" transform="translate(435 473) scale(.78)" style="--dark:#d3ee8a;--light:#c9d886"/>
+    </g>
+
+    <!-- TOWN PLAZA -->
+    <g class="place" data-place="plaza">
+      <polygon points="69,166 93,181 93,308 69,293" fill="#96b7df"/>
+      <polygon points="93,181 150,173 150,300 93,308" fill="#c2dbf8"/>
+      <polygon points="69,162 128,155 150,173 93,181" fill="#3c6fab" stroke="#2a5aa8" stroke-width="3"/>
+      <polygon points="146,166 174,181 174,308 146,293" fill="#96b7df"/>
+      <polygon points="174,181 235,173 233,300 174,308" fill="#c2dbf8"/>
+      <polygon points="146,162 206,155 235,173 174,181" fill="#3c6fab" stroke="#2a5aa8" stroke-width="3"/>
+      <polygon points="98,230 119,242 119,360 98,348" fill="#96b7df"/>
+      <polygon points="119,242 174,236 173,347 119,360" fill="#c2dbf8"/>
+      <polygon points="98,226 149,220 174,236 119,242" fill="#3c6fab" stroke="#2a5aa8" stroke-width="3"/>
+      <polygon points="179,235 200,248 200,365 179,352" fill="#96b7df"/>
+      <polygon points="200,248 255,241 254,352 200,365" fill="#c2dbf8"/>
+      <polygon points="179,231 228,225 255,241 200,248" fill="#3c6fab" stroke="#2a5aa8" stroke-width="3"/>
+    </g>
+
+    <!-- FACTORY -->
+    <g class="place" data-place="factory">
+      <g stroke="#4a3f2a" stroke-width="1">
+        <polygon points="316,313 330,297 341,313" fill="#808080"/>
+        <polygon points="330,297 349,294 362,310 341,313" fill="#327233"/>
+        <polygon points="316,313 341,313 341,337 316,331" fill="#b2a287"/>
+        <polygon points="341,313 362,310 362,330 341,337" fill="#ffffe3"/>
+        <rect x="350" y="321" width="6" height="11" fill="#b2a287"/>
+      </g>
+      <use href="#hall" style="--roof:#151f66"/>
+      <use href="#hall" transform="translate(-62 58)" style="--roof:#bd2548"/>
+    </g>
+
+    <!-- HOUSES -->
+    <g class="place" data-place="houses">
+      <use href="#house" x="672" y="266" style="--roof:#327233"/>
+      <use href="#house" x="672" y="317" style="--roof:#bd2548"/>
+      <use href="#house" x="672" y="368" style="--roof:#2a5aa8"/>
+      <use href="#house" x="672" y="419" style="--roof:#d3ee8a"/>
+      <use href="#house" x="724" y="298" style="--roof:#96b7df"/>
+      <use href="#house" x="724" y="349" style="--roof:#327233"/>
+      <use href="#house" x="724" y="400" style="--roof:#151f66"/>
+      <use href="#house" x="724" y="451" style="--roof:#327233"/>
+    </g>
+    <use href="#tree" transform="translate(743 263) scale(.58)"/>
+    <use href="#tree" transform="translate(690 477) scale(.58)"/>
+
+    <!-- PARK -->
+    <g class="place" data-place="park">
+      <rect x="794" y="122" width="150" height="139" rx="10" fill="#ffffe3"/>
+      <g fill="none" stroke-width="2.5">
+        <path stroke="#c2dbf8" d="M802 161l5-22l5 21M857 154l5-23l6 22M875 151l5-23l5 21M930 158l5-23l5 22"/>
+        <path stroke="#d3ee8a" stroke-width="4" d="M805 139l57-8M878 128l59 8"/>
+        <path stroke="#96b7df" stroke-width="1.5" d="M820 137v15M830 136v15M842 135v15M852 133v15M890 130v15M900 131v15M911 132v15M921 134v15M819 152h12M841 150h12M889 145h12M910 147h12"/>
+      </g>
+      <circle cx="871" cy="187" r="20" fill="#96b7df" stroke="#7c7c7c" stroke-width="3"/>
+      <rect x="825" y="237" width="92" height="12" fill="#96b7df"/>
+    </g>
+    <use href="#tree" transform="translate(950 117) scale(.58)"/>
+    <use href="#tree" transform="translate(950 175) scale(.58)"/>
+    <use href="#tree" transform="translate(950 235) scale(.58)"/>
+
+    <!-- Labels -->
+    <g class="labels">
+      <text data-place="plaza" x="177" y="290">Town Plaza</text>
+      <text data-place="factory" x="428" y="406">Factory</text>
+      <text data-place="lake" x="587" y="247">Lake</text>
+      <text data-place="park" x="871" y="224">Park</text>
+      <text data-place="houses" x="731" y="509">Houses</text>
+    </g>
+  </svg>
+
+  <section class="info" aria-live="polite">
+    <h2 id="infoTitle">Welcome!</h2>
+    <p id="infoText">Pick a place to learn about it.</p>
+  </section>
+</main>
+    
+    <script src="./script.js"></script>
+  </body>
+</html>
